@@ -156,6 +156,18 @@
                 class="relative mx-auto grid max-w-7xl gap-12 px-4 pt-12 pb-20 sm:py-20 sm:px-6 md:grid-cols-2 md:items-center lg:px-8 lg:py-28">
                 <div class="text-white reveal-left">
 
+                    <a href="#weather-grooming" id="hero-weather-pill"
+                        class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs sm:text-sm font-medium text-slate-100 backdrop-blur-md transition hover:border-blue-400/50 hover:bg-white/15">
+                        <span id="hero-weather-icon" class="text-amber-400 text-sm">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </span>
+                        <span id="hero-weather-text" class="lang-el"
+                            data-vi="Hayward, CA · Đang xem thời tiết gợi ý kiểu tóc..."
+                            data-en="Hayward, CA · Loading haircut weather...">
+                            Hayward, CA · Loading haircut weather...
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-blue-400 ml-0.5"></i>
+                    </a>
 
                     <h1 class="mt-0 text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.15] tracking-tight lang-el"
                         data-vi="Định hình phong cách<br><span class='text-blue-500'>phái mạnh 1997</span>"
@@ -966,6 +978,111 @@
                         <p class="font-bold text-slate-900 lang-el" data-vi="Undercut Rẽ Ngôi"
                             data-en="Side Part Undercut">
                             Side Part Undercut</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="weather-grooming" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden rounded-[2rem] bg-slate-900 text-white p-6 sm:p-10 shadow-xl border border-slate-800 reveal">
+                <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+                <div class="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+                    <!-- Left: Current Weather & Haircut Motivation -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-300">
+                                <i class="fa-solid fa-location-dot text-blue-400"></i>
+                                <span class="lang-el" data-vi="Thời tiết Hayward, CA" data-en="Hayward, CA Weather">Hayward, CA Weather</span>
+                            </div>
+
+                            <div class="inline-flex items-center rounded-full border border-white/15 bg-white/5 p-1 text-xs font-bold">
+                                <button type="button" id="weather-unit-f"
+                                    class="rounded-full px-2.5 py-1 transition cursor-pointer bg-blue-600 text-white">°F</button>
+                                <button type="button" id="weather-unit-c"
+                                    class="rounded-full px-2.5 py-1 transition cursor-pointer text-slate-300 hover:text-white">°C</button>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap items-center gap-5">
+                            <div id="weather-main-icon"
+                                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white/10 border border-white/15 text-4xl text-amber-400 shadow-inner">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-baseline gap-3">
+                                    <span id="weather-temp" class="text-5xl sm:text-6xl font-black tracking-tight">--°</span>
+                                    <span id="weather-condition" class="text-lg sm:text-xl font-bold text-slate-200">--</span>
+                                </div>
+                                <div class="mt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-400">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-temperature-half text-blue-400"></i>
+                                        <span class="lang-el" data-vi="Cảm giác:" data-en="Feels like:">Feels like:</span>
+                                        <strong id="weather-feels" class="text-slate-200">--°</strong>
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-droplet text-cyan-400"></i>
+                                        <span class="lang-el" data-vi="Độ ẩm:" data-en="Humidity:">Humidity:</span>
+                                        <strong id="weather-humidity" class="text-slate-200">--%</strong>
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wind text-emerald-400"></i>
+                                        <span class="lang-el" data-vi="Gió:" data-en="Wind:">Wind:</span>
+                                        <strong id="weather-wind" class="text-slate-200">--</strong>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Haircut Encouragement Box -->
+                        <div class="mt-6 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/30">
+                                    <i class="fa-solid fa-scissors"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p id="weather-grooming-title" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                        --
+                                    </p>
+                                    <p id="weather-grooming-desc" class="mt-1 text-sm text-slate-300 leading-relaxed">
+                                        --
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                                <div class="text-xs text-slate-300">
+                                    <span class="lang-el text-slate-400" data-vi="Gợi ý hôm nay:" data-en="Suggested service:">Suggested service:</span>
+                                    <span id="weather-suggested-service" class="ml-1 font-bold text-amber-300">VIP Cut &amp; Wash Combo</span>
+                                </div>
+                                <button type="button" id="weather-book-cta"
+                                    class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:-translate-y-0.5 hover:bg-blue-700 cursor-pointer">
+                                    <span class="lang-el" data-vi="Đặt lịch kiểu này ngay" data-en="Book This Cut Now">Book This Cut Now</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: 7-Day Forecast & Open Days (Tue & Wed) -->
+                    <div class="rounded-3xl border border-white/10 bg-slate-950/50 p-5 sm:p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-white lang-el"
+                                    data-vi="Dự báo &amp; Ngày mở cửa" data-en="Forecast &amp; Open Days">Forecast &amp; Open Days</h3>
+                                <p class="text-xs text-slate-400 mt-0.5 lang-el"
+                                    data-vi="Chọn ngày Thứ 3 / Thứ 4 có nắng đẹp để đặt lịch nhanh"
+                                    data-en="Tap an Open day (Tue/Wed) to jump to booking">Tap an Open day (Tue/Wed) to jump to booking</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-300 shrink-0">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="lang-el" data-vi="Mở T3 &amp; T4" data-en="Open Tue &amp; Wed">Open Tue &amp; Wed</span>
+                            </span>
+                        </div>
+
+                        <div id="weather-forecast-list" class="space-y-2.5">
+                            <!-- Generated dynamically by main.js -->
+                        </div>
                     </div>
                 </div>
             </div>

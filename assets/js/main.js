@@ -110,6 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const langToggleBtn = document.getElementById('lang-toggle');
     let currentLang = 'en'; // MẶC ĐỊNH LÀ TIẾNG ANH
     let updateFinalDateTime = () => {}; // Will be assigned during datetime setup
+    let renderWeatherWidget = () => {}; // Will be assigned during weather setup
+    let syncWeatherUnitWithLang = () => {};
 
     const applyLang = (lang) => {
         // Cập nhật html lang attribute
@@ -140,6 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Cập nhật visual datetime summary nếu đang chọn
         updateFinalDateTime();
+        syncWeatherUnitWithLang(lang);
+        renderWeatherWidget();
     };
 
     if (langToggleBtn) {
@@ -840,4 +844,356 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     initLiveBookingToast();
+
+    // --- 11. LIVE WEATHER & HAIRCUT MOTIVATION (HAYWARD, CA) ---
+    const initWeatherWidget = () => {
+        const LAT = 37.6601;
+        const LON = -122.0798;
+        const API_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles&forecast_days=7`;
+
+        let weatherData = null;
+        let weatherUnit = currentLang === 'vi' ? 'C' : 'F';
+        let weatherUnitOverridden = false;
+        let currentRecommendedService = 'VIP Cut & Wash Combo';
+
+        const btnF = document.getElementById('weather-unit-f');
+        const btnC = document.getElementById('weather-unit-c');
+
+        const toDisplayTemp = (tempF) => {
+            if (weatherUnit === 'C') return `${Math.round((tempF - 32) * (5 / 9))}°C`;
+            return `${Math.round(tempF)}°F`;
+        };
+
+        const toDisplayWind = (mph) => {
+            if (weatherUnit === 'C') return `${Math.round(mph * 1.60934)} km/h`;
+            return `${Math.round(mph)} mph`;
+        };
+
+        const getWeatherMeta = (code) => {
+            if (code === 0) {
+                return { icon: 'fa-sun', color: 'text-amber-400', category: 'sunny', en: 'Clear Sky', vi: 'Trời nắng đẹp' };
+            }
+            if (code >= 1 && code <= 2) {
+                return { icon: 'fa-cloud-sun', color: 'text-amber-300', category: 'mild', en: 'Partly Cloudy', vi: 'Nắng nhẹ, ít mây' };
+            }
+            if (code === 3) {
+                return { icon: 'fa-cloud', color: 'text-slate-300', category: 'cloudy', en: 'Overcast', vi: 'Nhiều mây, dịu mát' };
+            }
+            if (code === 45 || code === 48) {
+                return { icon: 'fa-smog', color: 'text-slate-300', category: 'cool', en: 'Foggy', vi: 'Sương mù nhẹ' };
+            }
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+                return { icon: 'fa-cloud-rain', color: 'text-cyan-400', category: 'rainy', en: 'Rainy / Showers', vi: 'Có mưa nhẹ' };
+            }
+            if (code >= 71 && code <= 86) {
+                return { icon: 'fa-snowflake', color: 'text-sky-300', category: 'cool', en: 'Chilly', vi: 'Trời rét' };
+            }
+            if (code >= 95) {
+                return { icon: 'fa-cloud-bolt', color: 'text-yellow-400', category: 'rainy', en: 'Thunderstorm', vi: 'Có dông' };
+            }
+            return { icon: 'fa-cloud-sun', color: 'text-amber-300', category: 'mild', en: 'Pleasant', vi: 'Thời tiết dễ chịu' };
+        };
+
+        const getHaircutRecommendation = (tempF, code, windMph) => {
+            const meta = getWeatherMeta(code);
+
+            if (meta.category === 'rainy') {
+                return {
+                    serviceValue: 'VIP Cut & Wash Combo',
+                    serviceLabel: { en: 'VIP Cut & Wash Combo ($40)', vi: 'Combo Cắt Gội VIP ($40)' },
+                    pill: { en: 'Rainy day? Refresh with a warm wash & fresh cut', vi: 'Trời mưa? Ghé gội ấm & cắt tóc tút phong độ ngay' },
+                    title: {
+                        en: 'Rainy skies outside? Step inside 1997 Barber for a warm wash & sharp fade!',
+                        vi: 'Ngoài trời có mưa? Ghé 1997 Barber tránh mưa, gội thư giãn & cắt gọn ngay!'
+                    },
+                    desc: {
+                        en: 'High humidity makes messy hair harder to style. Keep it clean, structured, and effortless to maintain all week.',
+                        vi: 'Độ ẩm cao dễ làm tóc xẹp và mất nếp. Một kiểu cắt gọn kết hợp gội ấm sẽ giúp bạn bảnh bao suốt cả tuần.'
+                    }
+                };
+            }
+
+            if (tempF >= 75 || meta.category === 'sunny') {
+                return {
+                    serviceValue: 'Adult Haircut',
+                    serviceLabel: { en: 'Adult Haircut / Taper Fade ($20)', vi: 'Cắt tóc Fade / Undercut ($20)' },
+                    pill: { en: 'Sunny out! Beat the heat with a crisp fade', vi: 'Trời nắng đẹp! Cắt gọn Fade cho mát mẻ & bảnh bao' },
+                    title: {
+                        en: 'Warm & bright today — stay cool and sharp with a clean Taper Fade or Undercut!',
+                        vi: 'Trời nắng ấm — đã đến lúc tỉa gọn với Taper Fade hoặc Undercut cho thật thoáng mát!'
+                    },
+                    desc: {
+                        en: 'Nothing beats stepping out into Hayward sunshine with a fresh hairline, light sides, and zero extra heat.',
+                        vi: 'Không gì bằng bước ra phố dưới nắng đẹp với đường fade sắc nét, hai bên gọn gàng và cảm giác nhẹ đầu sảng khoái.'
+                    }
+                };
+            }
+
+            if (tempF < 59 || windMph >= 15 || meta.category === 'cool') {
+                return {
+                    serviceValue: "Men's Perm",
+                    serviceLabel: { en: "Men's Perm ($30 - $60)", vi: 'Uốn Tóc Nam Giữ Nếp ($30 - $60)' },
+                    pill: { en: 'Breezy & cool — lock in effortless volume & style', vi: 'Trời se lạnh & gió — uốn giữ phom, khỏi lo rối tóc' },
+                    title: {
+                        en: 'Cool & breezy outside — lock in effortless volume that stays neat in the wind!',
+                        vi: 'Trời se lạnh có gió — chọn kiểu cắt tỉa giữ phom hoặc Uốn nam để tóc luôn vào nếp!'
+                    },
+                    desc: {
+                        en: 'Bay Area breeze can flatten flat hair fast. A tailored cut or natural Men’s Perm keeps your texture looking sharp effortlessly.',
+                        vi: 'Gió lạnh rất dễ làm tóc mất form. Uốn giữ nếp nhẹ hoặc tạo kiểu Side Part giúp bạn ra ngoài tự tin mà không cần chải chuốt lâu.'
+                    }
+                };
+            }
+
+            return {
+                serviceValue: 'VIP Cut & Wash Combo',
+                serviceLabel: { en: 'VIP Cut & Wash Combo ($40)', vi: 'Combo Cắt Gội VIP ($40)' },
+                pill: { en: 'Ideal weather for a fresh haircut!', vi: 'Thời tiết quá đẹp để đi hớt tóc!' },
+                title: {
+                    en: 'Ideal Hayward weather — the perfect day to refresh your haircut & recharge!',
+                    vi: 'Thời tiết mát mẻ lý tưởng — quá hợp để ghé tiệm tút lại diện mạo & thư giãn!'
+                },
+                desc: {
+                    en: 'Mild, comfortable air makes getting to the studio a breeze. Treat yourself to our signature VIP Cut, relaxing wash, and styling.',
+                    vi: 'Trời dịu mát rất dễ chịu để ra ngoài. Tự thưởng cho mình Combo Cắt Gội VIP: cắt chuẩn form, gội thư giãn và sấy tạo kiểu.'
+                }
+            };
+        };
+
+        const selectServiceAndScroll = (serviceValue, tabDateStr = null) => {
+            if (tabDateStr) {
+                const matchingTab = document.querySelector(`.date-tab[data-date-str="${tabDateStr}"]`);
+                if (matchingTab) matchingTab.click();
+            }
+            if (serviceValue) {
+                const matchingCard = document.querySelector(`.service-card[data-value="${serviceValue}"]`);
+                if (matchingCard) matchingCard.click();
+            }
+            const bookingEl = document.getElementById('booking');
+            if (bookingEl) {
+                bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        const updateUnitButtons = () => {
+            if (!btnF || !btnC) return;
+            const activeCls = ['bg-blue-600', 'text-white'];
+            const inactiveCls = ['text-slate-300', 'hover:text-white'];
+
+            if (weatherUnit === 'F') {
+                btnF.classList.add(...activeCls);
+                btnF.classList.remove(...inactiveCls);
+                btnC.classList.remove(...activeCls);
+                btnC.classList.add(...inactiveCls);
+            } else {
+                btnC.classList.add(...activeCls);
+                btnC.classList.remove(...inactiveCls);
+                btnF.classList.remove(...activeCls);
+                btnF.classList.add(...inactiveCls);
+            }
+        };
+
+        const getFallbackWeather = () => {
+            const now = getShopNow();
+            const times = [];
+            const codes = [1, 0, 2, 1, 0, 1, 2];
+            const highs = [71, 73, 69, 72, 74, 70, 68];
+            const lows = [55, 56, 54, 55, 57, 55, 53];
+            const precips = [5, 0, 10, 5, 0, 10, 15];
+
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+                times.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
+            }
+            return {
+                current: {
+                    temperature_2m: 71,
+                    apparent_temperature: 70,
+                    relative_humidity_2m: 58,
+                    weather_code: 1,
+                    wind_speed_10m: 8
+                },
+                daily: {
+                    time: times,
+                    weather_code: codes,
+                    temperature_2m_max: highs,
+                    temperature_2m_min: lows,
+                    precipitation_probability_max: precips
+                }
+            };
+        };
+
+        syncWeatherUnitWithLang = (lang) => {
+            if (!weatherUnitOverridden) {
+                weatherUnit = lang === 'vi' ? 'C' : 'F';
+            }
+        };
+
+        renderWeatherWidget = () => {
+            if (!weatherData || !weatherData.current) return;
+            updateUnitButtons();
+
+            const cur = weatherData.current;
+            const meta = getWeatherMeta(cur.weather_code);
+            const rec = getHaircutRecommendation(cur.temperature_2m, cur.weather_code, cur.wind_speed_10m);
+            currentRecommendedService = rec.serviceValue;
+
+            const isEn = currentLang === 'en';
+            const tempDisplay = toDisplayTemp(cur.temperature_2m);
+
+            // Hero pill update
+            const heroIcon = document.getElementById('hero-weather-icon');
+            const heroText = document.getElementById('hero-weather-text');
+            if (heroIcon) heroIcon.innerHTML = `<i class="fa-solid ${meta.icon} ${meta.color}"></i>`;
+            if (heroText) {
+                const viText = `Hayward ${tempDisplay} · ${rec.pill.vi}`;
+                const enText = `Hayward ${tempDisplay} · ${rec.pill.en}`;
+                heroText.setAttribute('data-vi', viText);
+                heroText.setAttribute('data-en', enText);
+                heroText.textContent = isEn ? enText : viText;
+            }
+
+            // Main weather card update
+            const mainIcon = document.getElementById('weather-main-icon');
+            const tempEl = document.getElementById('weather-temp');
+            const condEl = document.getElementById('weather-condition');
+            const feelsEl = document.getElementById('weather-feels');
+            const humEl = document.getElementById('weather-humidity');
+            const windEl = document.getElementById('weather-wind');
+            const titleEl = document.getElementById('weather-grooming-title');
+            const descEl = document.getElementById('weather-grooming-desc');
+            const svcEl = document.getElementById('weather-suggested-service');
+
+            if (mainIcon) mainIcon.innerHTML = `<i class="fa-solid ${meta.icon} ${meta.color}"></i>`;
+            if (tempEl) tempEl.textContent = tempDisplay;
+            if (condEl) condEl.textContent = isEn ? meta.en : meta.vi;
+            if (feelsEl) feelsEl.textContent = toDisplayTemp(cur.apparent_temperature);
+            if (humEl) humEl.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
+            if (windEl) windEl.textContent = toDisplayWind(cur.wind_speed_10m);
+            if (titleEl) titleEl.textContent = isEn ? rec.title.en : rec.title.vi;
+            if (descEl) descEl.textContent = isEn ? rec.desc.en : rec.desc.vi;
+            if (svcEl) svcEl.textContent = isEn ? rec.serviceLabel.en : rec.serviceLabel.vi;
+
+            // Forecast list
+            const listEl = document.getElementById('weather-forecast-list');
+            if (listEl && weatherData.daily && Array.isArray(weatherData.daily.time)) {
+                listEl.innerHTML = '';
+                const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayNamesVi = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+                weatherData.daily.time.slice(0, 7).forEach((isoDate, idx) => {
+                    const [y, m, d] = isoDate.split('-').map(Number);
+                    const dateObj = new Date(y, m - 1, d);
+                    const tabDateStr = `${pad(m)}/${pad(d)}/${y}`;
+                    const open = isOpenDay(dateObj);
+                    const dayCode = weatherData.daily.weather_code[idx] ?? 1;
+                    const maxF = weatherData.daily.temperature_2m_max[idx] ?? 70;
+                    const minF = weatherData.daily.temperature_2m_min[idx] ?? 55;
+                    const rainProb = weatherData.daily.precipitation_probability_max[idx] ?? 0;
+                    const dayMeta = getWeatherMeta(dayCode);
+
+                    const dayLabel = idx === 0
+                        ? (isEn ? 'Today' : 'Hôm nay')
+                        : `${isEn ? dayNamesEn[dateObj.getDay()] : dayNamesVi[dateObj.getDay()]} ${pad(d)}/${pad(m)}`;
+
+                    const row = document.createElement(open ? 'button' : 'div');
+                    if (open) row.type = 'button';
+
+                    row.className = open
+                        ? 'w-full flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-left transition hover:bg-emerald-500/20 hover:border-emerald-400/60 cursor-pointer'
+                        : 'w-full flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-2.5 text-left opacity-75';
+
+                    const badgeHtml = open
+                        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">${isEn ? 'Open · Book' : 'Mở · Đặt'}</span>`
+                        : `<span class="text-[10px] font-medium text-slate-400">${isEn ? 'Closed' : 'Nghỉ'}</span>`;
+
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 text-center text-lg ${dayMeta.color}"><i class="fa-solid ${dayMeta.icon}"></i></span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm font-bold text-white">${dayLabel}</span>
+                                    ${badgeHtml}
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate">${isEn ? dayMeta.en : dayMeta.vi}${rainProb > 15 ? ` · ${rainProb}% 💧` : ''}</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-sm font-black text-white">${toDisplayTemp(maxF)}</span>
+                            <span class="text-xs text-slate-400 ml-1">/ ${toDisplayTemp(minF)}</span>
+                        </div>
+                    `;
+
+                    if (open) {
+                        row.addEventListener('click', () => {
+                            const prefillSvc = serviceSelect && !serviceSelect.value ? currentRecommendedService : null;
+                            selectServiceAndScroll(prefillSvc, tabDateStr);
+                        });
+                    }
+
+                    listEl.appendChild(row);
+                });
+            }
+        };
+
+        if (btnF) {
+            btnF.addEventListener('click', () => {
+                weatherUnit = 'F';
+                weatherUnitOverridden = true;
+                renderWeatherWidget();
+            });
+        }
+        if (btnC) {
+            btnC.addEventListener('click', () => {
+                weatherUnit = 'C';
+                weatherUnitOverridden = true;
+                renderWeatherWidget();
+            });
+        }
+
+        const bookCta = document.getElementById('weather-book-cta');
+        if (bookCta) {
+            bookCta.addEventListener('click', () => {
+                selectServiceAndScroll(currentRecommendedService);
+            });
+        }
+
+        const WEATHER_REFRESH_MS = 15 * 60 * 1000;
+        let lastWeatherFetchAt = 0;
+
+        // Load live weather from Open-Meteo (with graceful fallback)
+        const loadWeather = () => {
+            fetch(API_URL)
+                .then(res => {
+                    if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    weatherData = data;
+                    lastWeatherFetchAt = Date.now();
+                    renderWeatherWidget();
+                })
+                .catch(() => {
+                    if (!weatherData) {
+                        weatherData = getFallbackWeather();
+                        renderWeatherWidget();
+                    }
+                });
+        };
+
+        loadWeather();
+
+        setInterval(() => {
+            if (document.visibilityState === 'visible') {
+                loadWeather();
+            }
+        }, WEATHER_REFRESH_MS);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && Date.now() - lastWeatherFetchAt >= WEATHER_REFRESH_MS) {
+                loadWeather();
+            }
+        });
+    };
+    initWeatherWidget();
 });
