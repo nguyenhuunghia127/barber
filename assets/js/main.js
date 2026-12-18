@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 particleCount: 75,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#2563eb', '#3b82f6', '#10b981', '#f59e0b', '#6366f1']
+                colors: ['#1D4ED8', '#1E40AF', '#EA580C', '#EEF2F6', '#1E293B']
             });
             setTimeout(() => {
                 confetti({
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 timeVi: "Vừa xong",
                 timeEn: "Just now",
                 avatar: (details.name || 'K').charAt(0).toUpperCase(),
-                bg: "bg-blue-600"
+                bg: "bg-[#1D4ED8]"
             });
         }
     };
@@ -109,9 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 0. XỬ LÝ CHUYỂN NGÔN NGỮ (LANGUAGE TOGGLE) ---
     const langToggleBtn = document.getElementById('lang-toggle');
     let currentLang = 'en'; // MẶC ĐỊNH LÀ TIẾNG ANH
-    let updateFinalDateTime = () => {}; // Will be assigned during datetime setup
-    let renderWeatherWidget = () => {}; // Will be assigned during weather setup
-    let syncWeatherUnitWithLang = () => {};
+    let updateFinalDateTime = () => { }; // Will be assigned during datetime setup
+    let renderWeatherWidget = () => { }; // Will be assigned during weather setup
+    let syncWeatherUnitWithLang = () => { };
 
     const applyLang = (lang) => {
         // Cập nhật html lang attribute
@@ -186,12 +186,12 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('click', () => {
             // Reset active states
             serviceCards.forEach(c => {
-                c.classList.remove('border-blue-600', 'bg-blue-50/50', 'ring-4', 'ring-blue-600/10');
-                c.classList.add('border-slate-200', 'bg-slate-50');
+                c.classList.remove('border-2', 'border-[#1D4ED8]', 'bg-[#EEF6FF]');
+                c.classList.add('border', 'border-[#CBD5E1]', 'bg-white');
             });
             // Set active state
-            card.classList.remove('border-slate-200', 'bg-slate-50');
-            card.classList.add('border-blue-600', 'bg-blue-50/50', 'ring-4', 'ring-blue-600/10');
+            card.classList.remove('border', 'border-[#CBD5E1]', 'bg-white');
+            card.classList.add('border-2', 'border-[#1D4ED8]', 'bg-[#EEF6FF]');
 
             // Update hidden select dropdown value
             const value = card.getAttribute('data-value');
@@ -298,14 +298,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const statusVi = open ? "Mở cửa" : "Nghỉ";
             const statusEn = open ? "Open" : "Closed";
-            const statusClass = open ? "text-emerald-600 font-semibold" : "text-slate-400 font-normal";
+            const statusClass = open ? "text-[#EA580C] font-bold" : "text-[#475569] font-normal";
 
             const button = document.createElement('button');
             button.type = "button";
             button.setAttribute('data-date-str', dateValStr);
-            button.className = `date-tab shrink-0 snap-center flex flex-col items-center justify-center p-3 w-22 rounded-2xl border transition-all ${isSelected
-                    ? 'border-blue-600 bg-blue-50/50 text-blue-600 font-bold ring-4 ring-blue-600/10'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100/50 hover:border-slate-300'
+            button.className = `date-tab shrink-0 snap-center flex flex-col items-center justify-center p-3 w-22 rounded-xl border transition-colors ${isSelected
+                ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white font-bold'
+                : 'border-[#CBD5E1] bg-white text-[#1E293B] hover:bg-[#EEF2F6]'
                 }`;
 
             button.innerHTML = `
@@ -316,11 +316,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             button.addEventListener('click', () => {
                 document.querySelectorAll('.date-tab').forEach(t => {
-                    t.classList.remove('border-blue-600', 'bg-blue-50/50', 'text-blue-600', 'font-bold', 'ring-4', 'ring-blue-600/10');
-                    t.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700');
+                    t.classList.remove('border-[#1D4ED8]', 'bg-[#1D4ED8]', 'text-white', 'font-bold');
+                    t.classList.add('border-[#CBD5E1]', 'bg-white', 'text-[#1E293B]');
                 });
-                button.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-700');
-                button.classList.add('border-blue-600', 'bg-blue-50/50', 'text-blue-600', 'font-bold', 'ring-4', 'ring-blue-600/10');
+                button.classList.remove('border-[#CBD5E1]', 'bg-white', 'text-[#1E293B]');
+                button.classList.add('border-[#1D4ED8]', 'bg-[#1D4ED8]', 'text-white', 'font-bold');
 
                 selectedDateObj = tempDate;
                 updateTimeSlots();
@@ -391,19 +391,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.setAttribute('data-time', time);
 
                 const isActive = selectedTimeStr === time;
-                button.className = `time-slot-btn py-2 px-3 text-sm font-bold rounded-xl border text-center transition-all ${isActive
-                        ? 'border-blue-600 bg-blue-50/50 text-blue-600 ring-4 ring-blue-600/10'
-                        : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100/50 hover:border-slate-300'
+                button.className = `time-slot-btn py-2 px-3 text-sm font-bold rounded-xl border text-center transition-colors ${isActive
+                    ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                    : 'border-[#CBD5E1] bg-white text-[#1E293B] hover:bg-[#EEF2F6]'
                     }`;
                 button.innerText = time;
 
                 button.addEventListener('click', () => {
                     document.querySelectorAll('.time-slot-btn').forEach(b => {
-                        b.classList.remove('border-blue-600', 'bg-blue-50/50', 'text-blue-600', 'ring-4', 'ring-blue-600/10');
-                        b.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-800');
+                        b.classList.remove('border-[#1D4ED8]', 'bg-[#1D4ED8]', 'text-white');
+                        b.classList.add('border-[#CBD5E1]', 'bg-white', 'text-[#1E293B]');
                     });
-                    button.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-800');
-                    button.classList.add('border-blue-600', 'bg-blue-50/50', 'text-blue-600', 'ring-4', 'ring-blue-600/10');
+                    button.classList.remove('border-[#CBD5E1]', 'bg-white', 'text-[#1E293B]');
+                    button.classList.add('border-[#1D4ED8]', 'bg-[#1D4ED8]', 'text-white');
 
                     selectedTimeStr = time;
                     updateFinalDateTime();
@@ -553,8 +553,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     // Reset custom selection states
                     serviceCards.forEach(c => {
-                        c.classList.remove('border-blue-600', 'bg-blue-50/50', 'ring-4', 'ring-blue-600/10');
-                        c.classList.add('border-slate-200', 'bg-slate-50');
+                        c.classList.remove('border-2', 'border-[#1D4ED8]', 'bg-[#EEF6FF]');
+                        c.classList.add('border', 'border-[#CBD5E1]', 'bg-white');
                     });
                     selectedTimeStr = "";
                     generateDateTabs();
@@ -768,12 +768,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!toast || !toastMsg) return;
 
         let defaultBookings = [
-            { name: "Anh Tuấn", service: "Combo Cắt Gội VIP", serviceEn: "VIP Cut & Wash Combo", timeVi: "2 phút trước", timeEn: "2 mins ago", avatar: "T", bg: "bg-blue-600" },
-            { name: "David M.", service: "Uốn Tóc Nam (Perm)", serviceEn: "Men's Perm", timeVi: "5 phút trước", timeEn: "5 mins ago", avatar: "D", bg: "bg-emerald-600" },
-            { name: "Anh Minh", service: "Modern Undercut", serviceEn: "Modern Undercut", timeVi: "9 phút trước", timeEn: "9 mins ago", avatar: "M", bg: "bg-indigo-600" },
-            { name: "Alex K.", service: "Taper Fade Sắc Nét", serviceEn: "Sharp Taper Fade", timeVi: "14 phút trước", timeEn: "14 mins ago", avatar: "A", bg: "bg-amber-600" },
-            { name: "Hoàng Nam", service: "Nhuộm Tóc Thời Trang", serviceEn: "Fashion Hair Dye", timeVi: "19 phút trước", timeEn: "19 mins ago", avatar: "H", bg: "bg-purple-600" },
-            { name: "Eric P.", service: "Cắt + Gội + Tạo Kiểu", serviceEn: "Cut + Wash + Style", timeVi: "27 phút trước", timeEn: "27 mins ago", avatar: "E", bg: "bg-cyan-600" }
+            { name: "Anh Tuấn", service: "Combo Cắt Gội VIP", serviceEn: "VIP Cut & Wash Combo", timeVi: "2 phút trước", timeEn: "2 mins ago", avatar: "T", bg: "bg-[#1D4ED8]" },
+            { name: "David M.", service: "Uốn Tóc Nam (Perm)", serviceEn: "Men's Perm", timeVi: "5 phút trước", timeEn: "5 mins ago", avatar: "D", bg: "bg-[#EA580C]" },
+            { name: "Anh Minh", service: "Modern Undercut", serviceEn: "Modern Undercut", timeVi: "9 phút trước", timeEn: "9 mins ago", avatar: "M", bg: "bg-[#1E40AF]" },
+            { name: "Alex K.", service: "Taper Fade Sắc Nét", serviceEn: "Sharp Taper Fade", timeVi: "14 phút trước", timeEn: "14 mins ago", avatar: "A", bg: "bg-[#1D4ED8]" },
+            { name: "Hoàng Nam", service: "Nhuộm Tóc Thời Trang", serviceEn: "Fashion Hair Dye", timeVi: "19 phút trước", timeEn: "19 mins ago", avatar: "H", bg: "bg-[#EA580C]" },
+            { name: "Eric P.", service: "Cắt + Gội + Tạo Kiểu", serviceEn: "Cut + Wash + Style", timeVi: "27 phút trước", timeEn: "27 mins ago", avatar: "E", bg: "bg-[#1E40AF]" }
         ];
 
         try {
@@ -781,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (Array.isArray(saved) && saved.length > 0) {
                 defaultBookings = [...saved, ...defaultBookings];
             }
-        } catch (e) {}
+        } catch (e) { }
 
         let sampleBookings = defaultBookings;
         let currentIndex = 0;
@@ -793,12 +793,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const isEn = currentLang === 'en';
             if (toastAvatar) {
                 toastAvatar.textContent = item.avatar || (item.name ? item.name.charAt(0) : 'T');
-                toastAvatar.className = `flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white font-bold ${item.bg || 'bg-blue-600'} shadow-md ring-2 ring-blue-400/50`;
+                toastAvatar.className = `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white font-bold ${item.bg || 'bg-[#1D4ED8]'}`;
             }
 
             toastMsg.innerHTML = isEn
-                ? `<strong>${item.name}</strong> just booked <span class="text-blue-600 font-bold">${item.serviceEn || item.service}</span>`
-                : `<strong>${item.name}</strong> vừa đặt lịch <span class="text-blue-600 font-bold">${item.service}</span>`;
+                ? `<strong>${item.name}</strong> just booked <span class="text-[#1D4ED8] font-bold">${item.serviceEn || item.service}</span>`
+                : `<strong>${item.name}</strong> vừa đặt lịch <span class="text-[#1D4ED8] font-bold">${item.service}</span>`;
             if (toastTime) {
                 toastTime.textContent = isEn ? (item.timeEn || "Just now") : (item.timeVi || "Vừa xong");
             }
@@ -825,7 +825,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const saved = JSON.parse(localStorage.getItem('barber_recent_bookings') || '[]');
                 saved.unshift(newBooking);
                 localStorage.setItem('barber_recent_bookings', JSON.stringify(saved.slice(0, 5)));
-            } catch (e) {}
+            } catch (e) { }
             setTimeout(() => {
                 displayToastItem(newBooking);
             }, 1000);
@@ -871,27 +871,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const getWeatherMeta = (code) => {
             if (code === 0) {
-                return { icon: 'fa-sun', color: 'text-amber-400', category: 'sunny', en: 'Clear Sky', vi: 'Trời nắng đẹp' };
+                return { icon: 'fa-sun', color: 'text-[#EA580C]', category: 'sunny', en: 'Clear Sky', vi: 'Trời nắng đẹp' };
             }
             if (code >= 1 && code <= 2) {
-                return { icon: 'fa-cloud-sun', color: 'text-amber-300', category: 'mild', en: 'Partly Cloudy', vi: 'Nắng nhẹ, ít mây' };
+                return { icon: 'fa-cloud-sun', color: 'text-[#EA580C]', category: 'mild', en: 'Partly Cloudy', vi: 'Nắng nhẹ, ít mây' };
             }
             if (code === 3) {
-                return { icon: 'fa-cloud', color: 'text-slate-300', category: 'cloudy', en: 'Overcast', vi: 'Nhiều mây, dịu mát' };
+                return { icon: 'fa-cloud', color: 'text-[#475569]', category: 'cloudy', en: 'Overcast', vi: 'Nhiều mây, dịu mát' };
             }
             if (code === 45 || code === 48) {
-                return { icon: 'fa-smog', color: 'text-slate-300', category: 'cool', en: 'Foggy', vi: 'Sương mù nhẹ' };
+                return { icon: 'fa-smog', color: 'text-[#475569]', category: 'cool', en: 'Foggy', vi: 'Sương mù nhẹ' };
             }
             if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-                return { icon: 'fa-cloud-rain', color: 'text-cyan-400', category: 'rainy', en: 'Rainy / Showers', vi: 'Có mưa nhẹ' };
+                return { icon: 'fa-cloud-rain', color: 'text-[#1D4ED8]', category: 'rainy', en: 'Rainy / Showers', vi: 'Có mưa nhẹ' };
             }
             if (code >= 71 && code <= 86) {
-                return { icon: 'fa-snowflake', color: 'text-sky-300', category: 'cool', en: 'Chilly', vi: 'Trời rét' };
+                return { icon: 'fa-snowflake', color: 'text-[#1D4ED8]', category: 'cool', en: 'Chilly', vi: 'Trời rét' };
             }
             if (code >= 95) {
-                return { icon: 'fa-cloud-bolt', color: 'text-yellow-400', category: 'rainy', en: 'Thunderstorm', vi: 'Có dông' };
+                return { icon: 'fa-cloud-bolt', color: 'text-[#EA580C]', category: 'rainy', en: 'Thunderstorm', vi: 'Có dông' };
             }
-            return { icon: 'fa-cloud-sun', color: 'text-amber-300', category: 'mild', en: 'Pleasant', vi: 'Thời tiết dễ chịu' };
+            return { icon: 'fa-cloud-sun', color: 'text-[#EA580C]', category: 'mild', en: 'Pleasant', vi: 'Thời tiết dễ chịu' };
         };
 
         const getHaircutRecommendation = (tempF, code, windMph) => {
@@ -977,8 +977,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const updateUnitButtons = () => {
             if (!btnF || !btnC) return;
-            const activeCls = ['bg-blue-600', 'text-white'];
-            const inactiveCls = ['text-slate-300', 'hover:text-white'];
+            const activeCls = ['bg-[#1D4ED8]', 'text-white'];
+            const inactiveCls = ['text-[#475569]', 'hover:text-[#1E293B]'];
 
             if (weatherUnit === 'F') {
                 btnF.classList.add(...activeCls);
@@ -1100,27 +1100,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (open) row.type = 'button';
 
                     row.className = open
-                        ? 'w-full flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-left transition hover:bg-emerald-500/20 hover:border-emerald-400/60 cursor-pointer'
-                        : 'w-full flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/5 px-4 py-2.5 text-left opacity-75';
+                        ? 'w-full flex items-center justify-between gap-3 rounded-xl border border-[#1D4ED8]/35 bg-white px-4 py-3 text-left transition-colors hover:bg-[#EEF2F6] cursor-pointer'
+                        : 'w-full flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#EEF2F6]/80 px-4 py-2.5 text-left opacity-80';
 
                     const badgeHtml = open
-                        ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">${isEn ? 'Open · Book' : 'Mở · Đặt'}</span>`
-                        : `<span class="text-[10px] font-medium text-slate-400">${isEn ? 'Closed' : 'Nghỉ'}</span>`;
+                        ? `<span class="inline-flex items-center gap-1 rounded-md bg-[#EA580C]/12 px-2 py-0.5 text-[10px] font-bold text-[#EA580C]"><span class="h-1.5 w-1.5 rounded-full bg-[#EA580C]"></span>${isEn ? 'Open · Book' : 'Mở · Đặt'}</span>`
+                        : `<span class="text-[10px] font-medium text-[#475569]">${isEn ? 'Closed' : 'Nghỉ'}</span>`;
 
                     row.innerHTML = `
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-8 text-center text-lg ${dayMeta.color}"><i class="fa-solid ${dayMeta.icon}"></i></span>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-sm font-bold text-white">${dayLabel}</span>
+                                    <span class="text-sm font-bold text-[#1E293B]">${dayLabel}</span>
                                     ${badgeHtml}
                                 </div>
-                                <p class="text-[11px] text-slate-400 truncate">${isEn ? dayMeta.en : dayMeta.vi}${rainProb > 15 ? ` · ${rainProb}% 💧` : ''}</p>
+                                <p class="text-[11px] text-[#475569] truncate">${isEn ? dayMeta.en : dayMeta.vi}${rainProb > 15 ? ` · ${rainProb}% 💧` : ''}</p>
                             </div>
                         </div>
                         <div class="text-right shrink-0">
-                            <span class="text-sm font-black text-white">${toDisplayTemp(maxF)}</span>
-                            <span class="text-xs text-slate-400 ml-1">/ ${toDisplayTemp(minF)}</span>
+                            <span class="text-sm font-bold text-[#1E293B]">${toDisplayTemp(maxF)}</span>
+                            <span class="text-xs font-semibold text-[#475569] ml-1">/ ${toDisplayTemp(minF)}</span>
                         </div>
                     `;
 
