@@ -1,22 +1,22 @@
 {
   "name": "1997 Barber - Men's Grooming Studio",
   "short_name": "1997 Barber",
-  "description": "Modern barber shop with skilled barbers, quick online booking, and no hidden fees.",
+  "description": "Modern barber shop in Hayward, CA with skilled barbers, quick online booking, and no hidden fees.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#A62639",
+  "theme_color": "#A62639",
   "icons": [
     {
-      "src": "/img/image.png",
+      "src": "/assets/aistudio/image_80c7e741.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/image.png",
+      "src": "/assets/aistudio/image_80c7e741.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

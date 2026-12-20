@@ -1,0 +1,116 @@
+@media (max-width: 768px) {
+  .showcase-viewport {
+    height: 100dvh;
+  }
+
+  .showcase-frames {
+    transform: none !important;
+  }
+
+  .showcase-img {
+    object-position: center top;
+  }
+
+  .showcase-frame.is-current .showcase-img {
+    animation: none;
+  }
+
+  .showcase-hud {
+    bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    right: 16px;
+    gap: 12px;
+  }
+
+  .showcase-caption {
+    max-width: 100%;
+    gap: 5px;
+  }
+
+  .caption-title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    line-height: 1.04;
+  }
+
+  .caption-sub {
+    max-width: 36ch;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .showcase-dots {
+    align-self: flex-end;
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .showcase-frames {
+    height: min(125vw, calc(100% - 270px));
+  }
+}
+
+@media (max-width: 768px) and (max-height: 700px) {
+  .showcase-hud {
+    bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .caption-title {
+    font-size: clamp(1.65rem, 6.5vw, 2rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .showcase-frames {
+    height: calc(100% - 220px);
+  }
+
+  .showcase-hud {
+    bottom: calc(172px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.live-toast.is-visible) .showcase-frames {
+    height: calc(100% - 288px);
+  }
+
+  body:not(:has(.live-toast.is-visible)) .showcase-hud {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .showcase-frames {
+    height: calc(100% - 251px);
+  }
+
+  body:has(.live-toast.is-visible) .showcase-frames {
+    height: calc(100% - 319px);
+  }
+}
+
+@media (max-width: 360px) {
+  .showcase-frames {
+    height: calc(100% - 260px);
+  }
+
+  body:has(.live-toast.is-visible) .showcase-frames {
+    height: calc(100% - 328px);
+  }
+}
+
+@media (max-width: 430px) and (max-height: 520px) {
+  body:not(:has(.live-toast.is-visible)) .showcase-hud {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 431px) and (max-width: 520px) and (max-height: 500px) {
+  .showcase-frames {
+    height: min(125vw, calc(100% - 250px));
+  }
+
+  .showcase-hud {
+    bottom: calc(138px + env(safe-area-inset-bottom, 0px));
+  }
+}
