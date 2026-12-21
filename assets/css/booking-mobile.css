@@ -1,0 +1,99 @@
+@media (max-width: 768px) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-layout > *,
+  .booking-panel,
+  .form-step {
+    min-width: 0;
+  }
+
+  .form-step:has(.date-grid),
+  .form-step:has(.time-grid) {
+    gap: 10px;
+  }
+
+  .step-heading {
+    gap: 6px;
+  }
+
+  .date-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 64px;
+    gap: 6px;
+    margin-inline: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .date-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .date-btn {
+    min-height: 68px;
+    min-width: 64px;
+    padding: 7px 3px;
+    scroll-snap-align: start;
+  }
+
+  .date-weekday {
+    font-size: 10.5px;
+  }
+
+  .date-day {
+    font-size: 16px;
+  }
+
+  .date-status {
+    font-size: 9.5px;
+  }
+
+  .slot-group {
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .slot-group-label {
+    font-size: 12px;
+  }
+
+  .time-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .time-btn {
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 2px;
+    font-size: 12.5px;
+  }
+
+  .selected-slot-bar {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .date-grid {
+    grid-auto-columns: 60px;
+  }
+
+  .date-btn {
+    min-width: 60px;
+  }
+
+  .time-btn {
+    font-size: 12px;
+  }
+}

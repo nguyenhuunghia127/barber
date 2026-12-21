@@ -10,13 +10,13 @@
   "theme_color": "#A62639",
   "icons": [
     {
-      "src": "/assets/aistudio/image_80c7e741.png",
+      "src": "/img/image.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/aistudio/image_80c7e741.png",
+      "src": "/img/image.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

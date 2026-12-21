@@ -59,10 +59,10 @@ barber_house/
 ├── .gitignore            # Cấu hình bỏ qua tệp của Git
 ├── img/                  # Thư mục chứa hình ảnh cục bộ (Logo, Icon)
 └── assets/
-    ├── css/
-    │   └── style.css     # CSS tùy biến: Toast, Modal, Confetti, Animations, Safe-Area
-    └── js/
-        └── main.js       # JS xử lý: Song ngữ, Form JSON, Modal Ticket, Live Toast, Flatpickr
+    ├── css/              # CSS tùy chỉnh cho giao diện và mobile
+    ├── fonts/            # Font nội dung
+    ├── index-*.js        # Bundle JavaScript sản xuất
+    └── index-*.css       # Bundle CSS sản xuất
 ```
 
 ---
