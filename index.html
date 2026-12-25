@@ -100,7 +100,8 @@
         }
       }
     </script>
-    <style>#preloader{z-index:99999;background:#1b3b5a;flex-direction:column;justify-content:center;align-items:center;font-family:DM Sans,system-ui,sans-serif;transition:opacity .6s cubic-bezier(.16,1,.3,1),visibility .6s cubic-bezier(.16,1,.3,1);display:flex;position:fixed;inset:0}#preloader.loaded{opacity:0;visibility:hidden;pointer-events:none}#preloader .pl-wrap{flex-direction:column;align-items:center;display:flex}#preloader .pl-logo{margin-bottom:20px;position:relative}#preloader .pl-logo-box{background:linear-gradient(to top right,#1b3b5a,#d9e2ec);border-radius:12px;width:80px;height:80px;padding:2px}#preloader .pl-logo-box img{object-fit:cover;border-radius:12px;width:100%;height:100%;display:block}#preloader .pl-badge{color:#fff;background:#1b3b5a;border-radius:50%;justify-content:center;align-items:center;width:32px;height:32px;display:flex;position:absolute;bottom:-8px;right:-8px}#preloader .pl-title{letter-spacing:.1em;color:#fff;margin:0;font-size:20px;font-weight:900}#preloader .pl-sub{text-transform:uppercase;letter-spacing:.3em;color:#d9e2ec;margin:4px 0 0;font-size:12px}#preloader .pl-bar{background:#ffffff1a;border-radius:9999px;width:176px;height:4px;margin-top:24px;overflow:hidden}#preloader .pl-bar i{background:#d9e2ec;border-radius:9999px;width:100%;height:100%;animation:1.2s ease-in-out infinite plBar;display:block}@keyframes plBar{0%{transform:translate(-100%)}50%{transform:translate(0)}to{transform:translate(100%)}}</style>
+    <link rel="preload" as="image" href="./img/image.png" />
+    <style>#preloader{z-index:99999;background:#1b3b5a;flex-direction:column;justify-content:center;align-items:center;font-family:DM Sans,system-ui,sans-serif;transition:opacity .32s cubic-bezier(.16,1,.3,1),visibility .32s cubic-bezier(.16,1,.3,1);display:flex;position:fixed;inset:0}#preloader.loaded{opacity:0;visibility:hidden;pointer-events:none}#preloader .pl-wrap{flex-direction:column;align-items:center;display:flex}#preloader .pl-logo{margin-bottom:20px;position:relative}#preloader .pl-logo-box{background:linear-gradient(to top right,#1b3b5a,#d9e2ec);border-radius:12px;width:80px;height:80px;padding:2px}#preloader .pl-logo-box img{object-fit:cover;border-radius:12px;width:100%;height:100%;display:block}#preloader .pl-badge{color:#fff;background:#1b3b5a;border-radius:50%;justify-content:center;align-items:center;width:32px;height:32px;display:flex;position:absolute;bottom:-8px;right:-8px}#preloader .pl-title{letter-spacing:.1em;color:#fff;margin:0;font-size:20px;font-weight:900}#preloader .pl-sub{text-transform:uppercase;letter-spacing:.3em;color:#d9e2ec;margin:4px 0 0;font-size:12px}#preloader .pl-bar{background:#ffffff1a;border-radius:9999px;width:176px;height:4px;margin-top:24px;overflow:hidden}#preloader .pl-bar i{background:#d9e2ec;border-radius:9999px;width:100%;height:100%;animation:.9s ease-in-out infinite plBar;display:block}@keyframes plBar{0%{transform:translate(-100%)}50%{transform:translate(0)}to{transform:translate(100%)}}</style>
     <script type="module" crossorigin src="./assets/index-BFELqjl_.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BwkFuM3n.css">
     <link rel="stylesheet" href="./assets/css/language-float.css">
@@ -109,6 +110,7 @@
     <link rel="stylesheet" href="./assets/css/weather-mobile.css">
     <link rel="stylesheet" href="./assets/css/color-accent.css">
     <link rel="stylesheet" href="./assets/css/booking-mobile.css">
+    <link rel="stylesheet" href="./assets/css/performance.css">
   </head>
   <body>
     <div id="preloader">
@@ -126,16 +128,17 @@
     </div>
     <script>
       (function () {
-        var t0 = Date.now(), MIN = 900;
+        var t0 = Date.now(), MIN = 180;
         function hide() {
           var el = document.getElementById('preloader');
           if (!el) return;
           el.classList.add('loaded');
-          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 360);
         }
         function done() { setTimeout(hide, Math.max(0, MIN - (Date.now() - t0))); }
-        if (document.readyState === 'complete') done(); else window.addEventListener('load', done);
-        setTimeout(hide, 6000);
+        if (document.readyState === 'interactive' || document.readyState === 'complete') done();
+        else document.addEventListener('DOMContentLoaded', done, { once: true });
+        setTimeout(hide, 1800);
       })();
     </script>
     <div id="root"></div>

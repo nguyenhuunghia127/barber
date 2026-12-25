@@ -1,0 +1,95 @@
+/* Performance & Smoothness Optimizations */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+/* Remove 300ms tap delay on mobile buttons & links */
+a,
+button,
+[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent image layout thrash & enable smooth GPU decoding */
+img {
+  content-visibility: auto;
+}
+
+/* Smooth compositing for active hero & toast animations */
+.showcase-frame,
+.showcase-img,
+.live-toast,
+.stage-dot {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.live-toast {
+  will-change: transform, opacity;
+}
+
+/* Skip painting offscreen sections on long scroll (preserve sticky showcase) */
+section:not(.hero):not(.showcase-section):not([class*="showcase"]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Keep sticky/fixed header super light during scroll */
+.site-header,
+header {
+  contain: layout style;
+}
+
+/* Lighter blur & flat shadows on mobile/tablet for silky 60fps scrolling */
+@media (max-width: 768px) {
+  .hero-top-utility .lang-switch,
+  .showcase-dots,
+  .live-toast,
+  .site-header,
+  header {
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+
+  .hero-frame,
+  .comparison-wrap,
+  .bento-tile,
+  .weather-tip-box,
+  .weather-forecast,
+  .studio-card,
+  .live-toast,
+  .booking-card {
+    box-shadow: 0 6px 18px rgba(20, 26, 33, 0.06) !important;
+  }
+
+  /* Avoid expensive multi-gradient body repaints while flinging scroll */
+  body {
+    background-image: none !important;
+  }
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
